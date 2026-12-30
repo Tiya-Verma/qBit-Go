@@ -1,0 +1,12 @@
+.git
+.env
+qbit
+qbit.db
+*.db
+*.log
+downloads/
+data/
+graphify-out/
+web/node_modules/
+web/dist/
+.DS_Store

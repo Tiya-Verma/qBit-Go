@@ -1,5 +1,5 @@
 # Build output
-qbit
+/qbit
 /cmd/qbit/qbit
 
 # Downloads and state
@@ -25,3 +25,7 @@ vendor/
 web/dist/
 web/node_modules/
 graphify-out/
+
+# Docker runtime state and secrets
+data/
+.env

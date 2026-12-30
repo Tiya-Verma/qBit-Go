@@ -83,10 +83,11 @@ go run ./cmd/qbit --port 8080 --download-dir ~/Downloads
 
 Open http://localhost:8080.
 
-Or with Docker:
+Or with Docker (state lives in `./data`, downloads in `./downloads`):
 
 ```bash
-docker compose up
+echo "QBIT_PASSWORD=change-me" > .env
+docker compose up -d
 ```
 
 ### Flags
@@ -98,6 +99,11 @@ docker compose up
 | `--download-dir` | `.` | Where completed files land |
 | `--dht` | `true` | Enable the DHT node |
 | `--max-connections` | `200` | Global peer connection cap |
+| `--db-path` | `qbit.db` | bbolt database for torrents + fast resume |
+
+### Authentication
+
+Set `QBIT_PASSWORD` (and optionally `QBIT_USER`, default `admin`) to protect the web UI and API with HTTP Basic auth. If it isn't set, the server runs unauthenticated and logs a warning, which is fine for localhost but not for anything exposed to a network. WebSocket upgrades from other origins are rejected.
 
 ## API
 
